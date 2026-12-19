@@ -2,571 +2,173 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Get an Estimate — Stumpy's Stump Grinding LLC</title>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Black+Ops+One&family=Oswald:wght@400;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stump Grinding Cost Estimator, Jacksonville FL | Stumpy's Tree and Land Services</title>
+<meta name="claude:search" content="Stump grinding price estimator for a Jacksonville, Florida tree company. Visitors add each stump by diameter and tree type, see an estimated price range and total, then send their address to book. Dark green and gold page with a cream header, a stump list and a running total.">
+<meta name="description" content="Price your stump grinding in Jacksonville, FL in a minute. Add each stump's size and tree type for an instant estimate range, then send your address to book.">
+<link rel="canonical" href="https://stumpys.net/pricer.html">
+<meta name="theme-color" content="#16340a">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:title" content="Stump Grinding Estimator | Stumpy's Tree and Land Services">
+<meta property="og:image" content="https://stumpys.net/img/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site-20261219.css">
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  :root {
-    --green-dark:  #1a3a0a;
-    --green-mid:   #2d6a10;
-    --green-main:  #3a7d14;
-    --gold:        #f0b429;
-    --gold-light:  #fdd663;
-    --black:       #0e0e0e;
-    --white:       #f8f5ee;
-  }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    font-family: 'Source Sans 3', sans-serif;
-    background: var(--green-dark);
-    color: var(--white);
-    overflow-x: hidden;
-    min-height: 100vh;
-  }
-
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4'%3E%3Crect width='4' height='4' fill='none'/%3E%3Ccircle cx='1' cy='1' r='0.4' fill='rgba(0,0,0,0.18)'/%3E%3C/svg%3E");
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  nav {
-    position: fixed;
-    top: 0; left: 0; right: 0;
-    z-index: 100;
-    background: rgba(14,14,14,0.92);
-    backdrop-filter: blur(8px);
-    border-bottom: 2px solid var(--gold);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 32px;
-    height: 56px;
-  }
-
-  .nav-brand {
-    font-family: 'Black Ops One', sans-serif;
-    font-size: 18px;
-    color: var(--gold);
-    letter-spacing: 1px;
-    text-decoration: none;
-  }
-
-  .nav-links { display: flex; gap: 28px; list-style: none; }
-
-  .nav-links a {
-    font-family: 'Oswald', sans-serif;
-    font-size: 14px;
-    font-weight: 600;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: var(--white);
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-
-  .nav-links a:hover { color: var(--gold); }
-
-  .nav-cta {
-    background: var(--gold);
-    color: var(--black) !important;
-    padding: 8px 18px;
-    border-radius: 3px;
-  }
-
-  .nav-cta:hover { background: var(--gold-light) !important; }
-
-  .page-header {
-    position: relative;
-    z-index: 1;
-    padding: 110px 24px 52px;
-    text-align: center;
-    background: radial-gradient(ellipse at 50% 0%, rgba(58,125,20,0.4) 0%, transparent 70%);
-  }
-
-  .page-eyebrow {
-    font-family: 'Oswald', sans-serif;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 5px;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 12px;
-  }
-
-  .page-title {
-    font-family: 'Black Ops One', sans-serif;
-    font-size: clamp(30px, 6vw, 52px);
-    color: var(--white);
-    margin-bottom: 14px;
-  }
-
-  .page-subtitle {
-    font-size: 16px;
-    color: rgba(248,245,238,0.6);
-    max-width: 500px;
-    margin: 0 auto;
-    line-height: 1.6;
-  }
-
-  .gold-rule { width: 80px; height: 3px; background: var(--gold); margin: 24px auto 0; }
-
-  .main-wrap {
-    position: relative;
-    z-index: 1;
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 0 24px 80px;
-  }
-
-  .section-tag {
-    font-family: 'Oswald', sans-serif;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 14px;
-    display: block;
-  }
-
-  .add-card {
-    background: var(--green-mid);
-    border: 2px solid rgba(240,180,41,0.3);
-    border-radius: 4px;
-    padding: 28px;
-    margin-bottom: 20px;
-  }
-
-  .input-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
-    margin-bottom: 14px;
-  }
-
-  @media (max-width: 480px) { .input-row { grid-template-columns: 1fr; } }
-
-  .input-group { display: flex; flex-direction: column; gap: 6px; }
-
-  .input-group label {
-    font-family: 'Oswald', sans-serif;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: rgba(248,245,238,0.5);
-  }
-
-  .input-group input,
-  .input-group select {
-    background: rgba(255,255,255,0.06);
-    border: 1.5px solid rgba(240,180,41,0.3);
-    color: var(--white);
-    font-family: 'Source Sans 3', sans-serif;
-    font-size: 16px;
-    padding: 11px 14px;
-    border-radius: 3px;
-    outline: none;
-    transition: border-color 0.2s, background 0.2s;
-    width: 100%;
-  }
-
-  .input-group input:focus,
-  .input-group select:focus {
-    border-color: var(--gold);
-    background: rgba(255,255,255,0.1);
-  }
-
-  .input-group select option { background: var(--green-dark); }
-
-  #other-name-wrap { margin-bottom: 14px; display: none; }
-
-  .btn-add-stump {
-    font-family: 'Oswald', sans-serif;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    background: var(--gold);
-    color: var(--black);
-    border: none;
-    padding: 13px 24px;
-    border-radius: 3px;
-    cursor: pointer;
-    width: 100%;
-    transition: background 0.2s, transform 0.15s;
-  }
-
-  .btn-add-stump:hover { background: var(--gold-light); transform: translateY(-1px); }
-  .btn-add-stump:disabled { opacity: 0.38; cursor: not-allowed; transform: none; }
-
-  .stump-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 24px; }
-
-  .empty-state {
-    text-align: center;
-    padding: 20px 0;
-    color: rgba(248,245,238,0.25);
-    font-family: 'Oswald', sans-serif;
-    font-size: 12px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
-  }
-
-  .stump-item {
-    background: rgba(45,106,16,0.35);
-    border: 1.5px solid rgba(240,180,41,0.2);
-    border-radius: 3px;
-    padding: 14px 18px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    animation: slideIn 0.22s ease forwards;
-  }
-
-  @keyframes slideIn {
-    from { opacity: 0; transform: translateY(-6px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-
-  .stump-info { flex: 1; }
-
-  .stump-label {
-    font-family: 'Oswald', sans-serif;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    color: var(--white);
-    margin-bottom: 2px;
-  }
-
-  .stump-range { font-size: 15px; color: var(--gold); font-weight: 600; }
-
-  .btn-remove {
-    background: transparent;
-    border: none;
-    color: rgba(248,245,238,0.3);
-    font-size: 22px;
-    line-height: 1;
-    padding: 0 4px;
-    cursor: pointer;
-    transition: color 0.2s;
-    flex-shrink: 0;
-  }
-
-  .btn-remove:hover { color: var(--gold); }
-
-  .total-box {
-    background: rgba(0,0,0,0.25);
-    border: 2px solid var(--gold);
-    border-radius: 4px;
-    padding: 28px 32px;
-    text-align: center;
-    margin-bottom: 36px;
-    display: none;
-  }
-
-  .total-box.visible { display: block; }
-
-  .total-label {
-    font-family: 'Oswald', sans-serif;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 5px;
-    text-transform: uppercase;
-    color: rgba(248,245,238,0.45);
-    margin-bottom: 8px;
-  }
-
-  .total-range {
-    font-family: 'Black Ops One', sans-serif;
-    font-size: clamp(34px, 8vw, 56px);
-    color: var(--gold);
-    line-height: 1;
-    margin-bottom: 6px;
-  }
-
-  .total-count { font-size: 13px; color: rgba(248,245,238,0.38); margin-bottom: 6px; }
-  .total-note { font-size: 12px; color: rgba(248,245,238,0.35); line-height: 1.6; }
-
-  .request-card {
-    background: var(--green-mid);
-    border: 2px solid rgba(240,180,41,0.3);
-    border-radius: 4px;
-    padding: 28px;
-    display: none;
-  }
-
-  .request-card.visible { display: block; }
-
-  .form-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
-    margin-bottom: 14px;
-  }
-
-  @media (max-width: 500px) { .form-row { grid-template-columns: 1fr; } }
-
-  .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
-
-  .form-group label {
-    font-family: 'Oswald', sans-serif;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: rgba(248,245,238,0.5);
-  }
-
-  .form-group input,
-  .form-group textarea {
-    background: rgba(255,255,255,0.06);
-    border: 1.5px solid rgba(240,180,41,0.3);
-    color: var(--white);
-    font-family: 'Source Sans 3', sans-serif;
-    font-size: 16px;
-    padding: 11px 14px;
-    border-radius: 3px;
-    outline: none;
-    transition: border-color 0.2s, background 0.2s;
-    width: 100%;
-  }
-
-  .form-group input:focus,
-  .form-group textarea:focus {
-    border-color: var(--gold);
-    background: rgba(255,255,255,0.1);
-  }
-
-  .form-group textarea { min-height: 80px; resize: vertical; }
-
-  .btn-submit {
-    font-family: 'Oswald', sans-serif;
-    font-size: 15px;
-    font-weight: 700;
-    letter-spacing: 2.5px;
-    text-transform: uppercase;
-    background: var(--gold);
-    color: var(--black);
-    border: none;
-    padding: 16px;
-    border-radius: 3px;
-    cursor: pointer;
-    width: 100%;
-    margin-top: 6px;
-    transition: background 0.2s, transform 0.15s;
-  }
-
-  .btn-submit:hover { background: var(--gold-light); transform: translateY(-1px); }
-
-  .form-note {
-    text-align: center;
-    font-size: 12px;
-    color: rgba(248,245,238,0.3);
-    margin-top: 10px;
-  }
-
-  .thank-you {
-    display: none;
-    background: rgba(58,125,20,0.18);
-    border: 1.5px solid var(--gold);
-    border-radius: 4px;
-    padding: 36px;
-    text-align: center;
-    margin-top: 24px;
-  }
-
-  .thank-you h3 {
-    font-family: 'Black Ops One', sans-serif;
-    font-size: 28px;
-    color: var(--gold);
-    margin-bottom: 10px;
-  }
-
-  .thank-you p { color: rgba(248,245,238,0.7); font-size: 16px; line-height: 1.6; }
-
-  footer {
-    background: var(--black);
-    border-top: 2px solid rgba(240,180,41,0.3);
-    padding: 32px 24px;
-    text-align: center;
-    position: relative;
-    z-index: 1;
-  }
-
-  .footer-brand {
-    font-family: 'Black Ops One', sans-serif;
-    font-size: 20px;
-    color: var(--gold);
-    margin-bottom: 8px;
-  }
-
-  footer p { font-size: 13px; color: rgba(248,245,238,0.4); line-height: 1.8; }
+  .calc{max-width:760px}
+  .add{background:var(--sand);border:1px solid var(--line);border-radius:8px;padding:24px;margin:20px 0}
+  .list{display:flex;flex-direction:column;gap:8px;margin-bottom:20px}
+  .empty{color:var(--muted);text-align:center;padding:14px 0}
+  .item{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:12px 16px}
+  .item b{display:block}
+  .item span{color:var(--goldtext);font-weight:600}
+  .rm{background:none;border:0;color:var(--muted);font-size:26px;line-height:1;min-width:44px;min-height:44px;cursor:pointer}
+  .rm:hover{color:var(--brand)}
+  .total{display:none;background:#fff;border:2px solid var(--gold);border-radius:8px;padding:24px;text-align:center;margin-bottom:28px}
+  .total.on{display:block}
+  .total .amt{font-family:'Oswald',sans-serif;font-weight:700;font-size:clamp(34px,6vw,52px);color:var(--brand);line-height:1.1;margin:4px 0}
+  #request{display:none}
+  #request.on{display:block}
+  .btn[disabled]{opacity:.45;cursor:not-allowed}
+  .row3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px}
+  @media (max-width:560px){.row3{grid-template-columns:1fr 1fr}.row3 .field:first-child{grid-column:1/-1}}
 </style>
 </head>
 <body>
 
-<nav>
-  <a class="nav-brand" href="index.html">Stumpy's</a>
-  <ul class="nav-links">
-    <li><a href="index.html#services">Services</a></li>
-    <li><a href="index.html#why">About</a></li>
-    <li><a href="index.html#contact">Contact</a></li>
-    <li><a class="nav-cta" href="tel:3866906768">Call Now</a></li>
-  </ul>
-</nav>
-
-<div class="page-header">
-  <p class="page-eyebrow">Stumpy's Stump Grinding LLC</p>
-  <h1 class="page-title">Estimate Your Job</h1>
-  <p class="page-subtitle">Add each stump below to build your estimate, then submit your info — no phone call required.</p>
-  <div class="gold-rule"></div>
+<div class="topbar">
+  <div class="wrap">
+    <span class="area">Serving Mandarin and about 20 miles around Jacksonville, FL</span>
+    <span class="links"><a href="tel:+13866906768">Call or text (386) 690-6768</a><a href="mailto:Sales@stumpys.net">Sales@stumpys.net</a></span>
+  </div>
 </div>
 
-<div class="main-wrap">
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" aria-label="Stumpy's Tree and Land Services home"><span>Stumpy's<small>Tree and Land Services</small></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="./">Home</a>
+      <a href="tree-removal.html">Tree removal</a>
+      <a href="./#faq">FAQ</a>
+      <a class="call" href="tel:+13866906768">Call (386) 690-6768</a>
+    </nav>
+  </div>
+</header>
 
-  <span class="section-tag">Step 1 — Add Your Stumps</span>
+<main>
+<section class="page-head">
+  <div class="wrap">
+    <p class="crumbs"><a href="./">Home</a> / Stump grinding estimator</p>
+    <h1>Price your stump grinding</h1>
+    <p class="lead">Add each stump below for an instant price range, then send your address and we'll confirm. No phone call needed.</p>
+  </div>
+</section>
 
-  <div class="add-card">
-    <div class="input-row">
-      <div class="input-group">
-        <label for="diameter">Diameter (inches)</label>
-        <input type="number" id="diameter" placeholder="e.g. 18" min="1" max="120">
+<section style="padding-top:24px">
+  <div class="wrap calc">
+    <h2 style="font-size:26px">Step 1: add your stumps</h2>
+    <div class="add">
+      <div class="row">
+        <div class="field"><label for="diameter">Diameter across the top (inches)</label><input type="number" id="diameter" placeholder="e.g. 18" min="1" max="120" inputmode="numeric"></div>
+        <div class="field"><label for="tree-type">Tree type</label>
+          <select id="tree-type">
+            <option value="">Select type...</option>
+            <option value="oak">Oak</option>
+            <option value="palm">Palm</option>
+            <option value="pine">Pine</option>
+            <option value="magnolia">Magnolia</option>
+            <option value="other">Other</option>
+          </select>
+        </div>
       </div>
-      <div class="input-group">
-        <label for="tree-type">Tree Type</label>
-        <select id="tree-type">
-          <option value="">Select type...</option>
-          <option value="oak">Oak</option>
-          <option value="palm">Palm</option>
-          <option value="pine">Pine</option>
-          <option value="magnolia">Magnolia</option>
-          <option value="other">Other</option>
-        </select>
-      </div>
+      <div class="field" id="other-wrap" hidden><label for="other-name">What kind of tree?</label><input id="other-name" placeholder="e.g. Cypress, Hickory"></div>
+      <button class="btn btn-gold" id="btn-add" type="button" disabled>+ Add This Stump</button>
     </div>
-    <div class="input-group" id="other-name-wrap">
-      <label for="other-name">What kind of tree?</label>
-      <input type="text" id="other-name" placeholder="e.g. Cypress, Hickory...">
+
+    <div class="list" id="list"><p class="empty" id="empty">No stumps added yet</p></div>
+
+    <div class="total" id="total">
+      <p class="small" style="margin:0">Estimated total</p>
+      <p class="amt" id="total-amt">-</p>
+      <p class="small" id="total-count" style="margin:0 0 6px"></p>
+      <p class="small" style="margin:0">Standard grinding is 5 inches below grade. Final price depends on root spread, access and site conditions.</p>
     </div>
-    <button class="btn-add-stump" id="btn-add" disabled>+ Add This Stump</button>
-  </div>
 
-  <div class="stump-list" id="stump-list">
-    <div class="empty-state" id="empty-state">No stumps added yet</div>
-  </div>
-
-  <div class="total-box" id="total-box">
-    <p class="total-label">Estimated Total Range</p>
-    <p class="total-range" id="total-range-display">—</p>
-    <p class="total-count" id="total-count-label"></p>
-    <p class="total-note">Final price depends on root depth, site access, and other on-site conditions.</p>
-  </div>
-
-  <div class="request-card" id="request-card">
-    <span class="section-tag">Step 2 — Submit Your Request</span>
-    <form id="estimate-form" action="https://formspree.io/f/xgodpryb" method="POST">
-      <input type="hidden" name="_subject" value="New Estimate Request — Stumpy's Stump Grinding">
-      <input type="hidden" name="Stump Details" id="stump-data-field">
-      <input type="hidden" name="Estimated Range" id="estimate-range-field">
-
-      <div class="form-row">
-        <div class="form-group">
-          <label for="cust-name">Your Name</label>
-          <input type="text" id="cust-name" name="Name" placeholder="John Smith" required>
+    <div id="request">
+      <h2 style="font-size:26px">Step 2: send your request</h2>
+      <form id="estimate-form" action="https://formspree.io/f/xgodpryb" method="POST" novalidate>
+        <input type="hidden" name="_subject" value="New stump grinding estimate from stumpys.net">
+        <input type="hidden" name="Service" value="Stump grinding">
+        <input type="hidden" name="Stump Details" id="stump-data">
+        <input type="hidden" name="Estimated Range" id="stump-range">
+        <div class="row">
+          <div class="field"><label for="cust-name">Your name</label><input id="cust-name" name="Name" autocomplete="name" required></div>
+          <div class="field"><label for="cust-phone">Phone number</label><input id="cust-phone" name="Phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(904) 555-1234" required><div class="err">Please enter a 10-digit phone number.</div></div>
         </div>
-        <div class="form-group">
-          <label for="cust-phone">Phone Number</label>
-          <input type="tel" id="cust-phone" name="Phone" placeholder="(904) 555-1234" required>
-          <span id="phone-error" style="color:#ff6b6b;font-size:12px;display:none;">Please enter a complete 10-digit phone number.</span>
+        <div class="field"><label for="cust-address">Street address</label><input id="cust-address" name="Street Address" autocomplete="street-address" placeholder="123 Main St" required></div>
+        <div class="row3">
+          <div class="field"><label for="cust-city">City</label><input id="cust-city" name="City" autocomplete="address-level2" value="Jacksonville"></div>
+          <div class="field"><label for="cust-state">State</label><input id="cust-state" name="State" autocomplete="address-level1" value="FL"></div>
+          <div class="field"><label for="cust-zip">ZIP</label><input id="cust-zip" name="Zip" autocomplete="postal-code" inputmode="numeric" maxlength="5"></div>
         </div>
-      </div>
-
-      <div class="form-group">
-        <label for="cust-address">Street Address</label>
-        <input type="text" id="cust-address" name="Street Address" placeholder="123 Main St" required>
-      </div>
-      <div class="form-row">
-        <div class="form-group">
-          <label for="cust-city">City</label>
-          <input type="text" id="cust-city" name="City" placeholder="Jacksonville" required>
-        </div>
-        <div class="form-group">
-          <label for="cust-state">State</label>
-          <input type="text" id="cust-state" name="State" placeholder="FL" required>
-        </div>
-        <div class="form-group">
-          <label for="cust-zip">Zip Code</label>
-          <input type="text" id="cust-zip" name="Zip" placeholder="32201" maxlength="5" required>
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label for="cust-notes">Anything else we should know? (optional)</label>
-        <textarea id="cust-notes" name="Notes" placeholder="Gate code, dogs in yard, tricky access — anything helpful..."></textarea>
-      </div>
-
-      <button type="submit" class="btn-submit">Send My Estimate Request</button>
-      <p class="form-note">We'll get back to you within 24 hours to confirm.</p>
-    </form>
-    <div class="thank-you" id="thank-you">
-      <h3>Request Sent!</h3>
-      <p>Stumpy will review your stump list and reach out within 24 hours to confirm your appointment.</p>
+        <div class="field"><label for="cust-notes">Anything else? (optional)</label><textarea id="cust-notes" name="Notes" placeholder="Gate code, dogs in the yard, how deep you want it ground..."></textarea></div>
+        <button class="btn btn-gold" type="submit">Send My Estimate Request</button>
+        <p class="small" style="margin-top:12px">We'll get back to you within 24 hours to confirm.</p>
+        <div class="form-msg" id="form-ok" role="status"><h3>Request sent</h3><p>We'll review your stump list and reach out within 24 hours to set a time.</p></div>
+        <div class="form-msg" id="form-fail" role="alert"><h3>That didn't go through</h3><p>Please call or text (386) 690-6768 and we'll take it from there.</p></div>
+      </form>
     </div>
   </div>
-
-</div>
+</section>
+</main>
 
 <footer>
-  <p class="footer-brand">Stumpy's Stump Grinding LLC</p>
-  <p>
-    Proudly serving Jacksonville and surrounding areas<br>
-    Licensed &amp; Insured · Free Estimates<br>
-    <a href="tel:3866906768" style="color:var(--gold);text-decoration:none;">(386) 690-6768</a>
-  </p>
+  <div class="wrap">
+    <div>
+      <img class="foot-logo" src="img/logo-hero.png" width="720" height="678" alt="" loading="lazy">
+      <h3>Stumpy's Tree and Land Services</h3>
+      <p>Tree removal, stump grinding and storm cleanup in Mandarin and Jacksonville, FL.</p>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <ul>
+        <li><a href="tel:+13866906768">(386) 690-6768</a> call or text</li>
+        <li><a href="mailto:Sales@stumpys.net">Sales@stumpys.net</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>More</h3>
+      <ul>
+        <li><a href="./">Home</a></li>
+        <li><a href="tree-removal.html">Tree removal in Jacksonville</a></li>
+        <li><a href="https://g.page/r/CcPr2UFdQb5REBM/review">Leave Us A Google Review</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Areas we serve</h3>
+      <p>Jacksonville, Mandarin, Southside, San Marco, Arlington, Riverside, Westside, Northside, Julington Creek, Fruit Cove, St. Johns, Switzerland, Nocatee, Ponte Vedra Beach, Jacksonville Beach, Neptune Beach, Atlantic Beach, Orange Park, Fleming Island, Oakleaf, Green Cove Springs and Middleburg.</p>
+    </div>
+    <p class="legal">&copy; <span class="yr">2026</span> Stumpy's Tree and Land Services. Jacksonville, Florida.</p>
+  </div>
 </footer>
 
-<script>
-  const diamInput  = document.getElementById('diameter');
-  const typeSelect = document.getElementById('tree-type');
-  const otherWrap  = document.getElementById('other-name-wrap');
-  const otherInput = document.getElementById('other-name');
-  const btnAdd     = document.getElementById('btn-add');
-  const listEl     = document.getElementById('stump-list');
-  const emptyEl    = document.getElementById('empty-state');
-  const totalBox   = document.getElementById('total-box');
-  const totalDisp  = document.getElementById('total-range-display');
-  const countLabel = document.getElementById('total-count-label');
-  const reqCard    = document.getElementById('request-card');
-  const stumpField = document.getElementById('stump-data-field');
-  const rangeField = document.getElementById('estimate-range-field');
+<nav class="actionbar" aria-label="Quick contact">
+  <a class="main" href="tel:+13866906768">Call</a>
+  <a href="sms:+13866906768">Text photos</a>
+  <a href="./#estimate">Estimate</a>
+</nav>
 
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const diam = $('diameter'), type = $('tree-type'), otherWrap = $('other-wrap'), other = $('other-name');
+  const add = $('btn-add'), list = $('list'), empty = $('empty');
   let stumps = [];
 
-  typeSelect.addEventListener('change', () => {
-    otherWrap.style.display = typeSelect.value === 'other' ? 'block' : 'none';
-    validate();
-  });
-  diamInput.addEventListener('input', validate);
-  otherInput.addEventListener('input', validate);
-
-  function validate() {
-    const d = parseInt(diamInput.value);
-    const t = typeSelect.value;
-    btnAdd.disabled = !(d > 0 && d <= 120 && t !== '' &&
-      (t !== 'other' || otherInput.value.trim() !== ''));
-  }
-
+  // Same pricing formula as the original stumpys.net estimator (unchanged).
   function computeRange(diameter, treeCode) {
     const weights = { oak: 11, palm: 5, pine: 3, magnolia: 7, other: 13 };
     const wc = weights[treeCode] || 13;
@@ -574,118 +176,57 @@
     const base = Math.max(125, diameter * (heavy ? 14 : 7));
     const seed = ((diameter * 37 + wc * 53 + diameter * wc * 7) % 89) / 89;
     const spread = 0.16 + seed * 0.10;
-    const bias   = 0.28 + seed * 0.40;
+    const bias = 0.28 + seed * 0.40;
     return {
       lo: Math.round((base - base * spread * bias) / 5) * 5,
       hi: Math.round((base + base * spread * (1 - bias)) / 5) * 5
     };
   }
 
-  btnAdd.addEventListener('click', () => {
-    const d    = parseInt(diamInput.value);
-    const type = typeSelect.value;
-    const name = type === 'other'
-      ? (otherInput.value.trim() || 'Other')
-      : type.charAt(0).toUpperCase() + type.slice(1);
-    const { lo, hi } = computeRange(d, type);
-    stumps.push({ diameter: d, type, name, lo, hi });
-    renderList();
-    resetInputs();
+  function validate() {
+    const d = parseInt(diam.value, 10), t = type.value;
+    add.disabled = !(d > 0 && d <= 120 && t && (t !== 'other' || other.value.trim()));
+  }
+  type.addEventListener('change', () => { otherWrap.hidden = type.value !== 'other'; validate(); });
+  diam.addEventListener('input', validate);
+  other.addEventListener('input', validate);
+
+  add.addEventListener('click', () => {
+    const d = parseInt(diam.value, 10), t = type.value;
+    const name = t === 'other' ? (other.value.trim() || 'Other') : t[0].toUpperCase() + t.slice(1);
+    stumps.push({ d, t, name, ...computeRange(d, t) });
+    diam.value = ''; type.value = ''; other.value = ''; otherWrap.hidden = true; add.disabled = true;
+    render();
   });
 
-  function resetInputs() {
-    diamInput.value = '';
-    typeSelect.value = '';
-    otherInput.value = '';
-    otherWrap.style.display = 'none';
-    btnAdd.disabled = true;
-  }
-
-  function renderList() {
-    listEl.innerHTML = '';
-    if (stumps.length === 0) {
-      listEl.appendChild(emptyEl);
-      totalBox.classList.remove('visible');
-      reqCard.classList.remove('visible');
+  const money = n => '$' + n.toLocaleString();
+  function render() {
+    list.textContent = '';
+    if (!stumps.length) {
+      list.appendChild(empty);
+      $('total').classList.remove('on'); $('request').classList.remove('on');
       return;
     }
-
     stumps.forEach((s, i) => {
-      const el = document.createElement('div');
-      el.className = 'stump-item';
-      el.innerHTML = `
-        <div class="stump-info">
-          <p class="stump-label">${s.name} &middot; ${s.diameter}&Prime; diameter</p>
-          <p class="stump-range">$${s.lo.toLocaleString()} &ndash; $${s.hi.toLocaleString()}</p>
-        </div>
-        <button class="btn-remove" data-i="${i}">&times;</button>`;
-      listEl.appendChild(el);
+      const row = document.createElement('div'); row.className = 'item';
+      const info = document.createElement('div');
+      const b = document.createElement('b'); b.textContent = s.name + ', ' + s.d + ' in across';
+      const sp = document.createElement('span'); sp.textContent = money(s.lo) + ' to ' + money(s.hi);
+      info.append(b, sp);
+      const rm = document.createElement('button'); rm.className = 'rm'; rm.type = 'button';
+      rm.setAttribute('aria-label', 'Remove ' + s.name + ' stump'); rm.textContent = '×';
+      rm.addEventListener('click', () => { stumps.splice(i, 1); render(); });
+      row.append(info, rm); list.appendChild(row);
     });
-
-    listEl.querySelectorAll('.btn-remove').forEach(btn => {
-      btn.addEventListener('click', () => {
-        stumps.splice(parseInt(btn.dataset.i), 1);
-        renderList();
-      });
-    });
-
-    const totalLo = stumps.reduce((a, s) => a + s.lo, 0);
-    const totalHi = stumps.reduce((a, s) => a + s.hi, 0);
-    const n = stumps.length;
-
-    totalDisp.textContent = `$${totalLo.toLocaleString()} \u2013 $${totalHi.toLocaleString()}`;
-    countLabel.textContent = `${n} stump${n !== 1 ? 's' : ''}`;
-    totalBox.classList.add('visible');
-    reqCard.classList.add('visible');
-
-    stumpField.value = stumps.map((s, i) =>
-      `Stump ${i+1}: ${s.name}, ${s.diameter}" — $${s.lo}–$${s.hi}`
-    ).join(' | ');
-    rangeField.value = `$${totalLo.toLocaleString()} – $${totalHi.toLocaleString()} (${n} stump${n !== 1 ? 's' : ''})`;
+    const lo = stumps.reduce((a, s) => a + s.lo, 0), hi = stumps.reduce((a, s) => a + s.hi, 0), n = stumps.length;
+    $('total-amt').textContent = money(lo) + ' to ' + money(hi);
+    $('total-count').textContent = n + ' stump' + (n !== 1 ? 's' : '');
+    $('total').classList.add('on'); $('request').classList.add('on');
+    $('stump-data').value = stumps.map((s, i) => 'Stump ' + (i + 1) + ': ' + s.name + ', ' + s.d + '" - $' + s.lo + '-$' + s.hi).join(' | ');
+    $('stump-range').value = money(lo) + ' - ' + money(hi) + ' (' + n + ' stump' + (n !== 1 ? 's' : '') + ')';
   }
-
-  // Phone auto-format
-  const phoneInput = document.getElementById('cust-phone');
-  const phoneError = document.getElementById('phone-error');
-
-  phoneInput.addEventListener('input', function(e) {
-    let v = e.target.value.replace(/\D/g, '').slice(0, 10);
-    if (v.length >= 7) v = '(' + v.slice(0,3) + ') ' + v.slice(3,6) + '-' + v.slice(6);
-    else if (v.length >= 4) v = '(' + v.slice(0,3) + ') ' + v.slice(3);
-    else if (v.length > 0) v = '(' + v;
-    e.target.value = v;
-    phoneError.style.display = 'none';
-  });
-
-  phoneInput.addEventListener('blur', function() {
-    const digits = phoneInput.value.replace(/\D/g, '');
-    phoneError.style.display = digits.length > 0 && digits.length < 10 ? 'block' : 'none';
-  });
-
-  document.getElementById('estimate-form').addEventListener('submit', function(e) {
-    const digits = phoneInput.value.replace(/\D/g, '');
-    if (digits.length !== 10) {
-      e.preventDefault();
-      phoneError.style.display = 'block';
-      phoneInput.focus();
-      return;
-    }
-    e.preventDefault();
-    fetch(this.action, {
-      method: 'POST',
-      body: new FormData(this),
-      headers: { 'Accept': 'application/json' }
-    }).then(res => {
-      if (res.ok) {
-        this.style.display = 'none';
-        document.getElementById('thank-you').style.display = 'block';
-      } else {
-        alert('Something went wrong. Please try again or call us at (386) 690-6768.');
-      }
-    }).catch(() => {
-      alert('Something went wrong. Please try again or call us at (386) 690-6768.');
-    });
-  });
+}
 </script>
+<script src="js/site.js"></script>
 </body>
 </html>
