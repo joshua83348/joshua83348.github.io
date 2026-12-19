@@ -239,3 +239,32 @@ footer .legal{grid-column:1/-1;border-top:1px solid rgba(248,245,238,.12);paddin
 .cards .card .body{padding-top:26px}
 
 .hero .lead2{margin-top:12px}
+
+/* top bar: counties centered */
+.topbar .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.topbar .area{grid-column:2;text-align:center;font-weight:600;color:var(--gold2)}
+.topbar .links{grid-column:3;justify-self:end}
+@media (max-width:640px){.topbar .wrap{grid-template-columns:1fr}.topbar .area{display:block;grid-column:1}.topbar .links{display:none}}
+
+/* wide screens: use the space */
+@media (min-width:1300px){
+  body{font-size:18px}
+  .wrap{max-width:1360px;padding:0 32px}
+  .lead{max-width:860px}
+  .hero .lead{max-width:960px}
+  .hero .hero-logo{max-width:340px}
+  .section-head{max-width:960px}
+  .cards{gap:28px}
+  .card .body{padding:28px 26px 8px}
+  .split .wrap{gap:72px}
+  .faq{max-width:none;columns:2;column-gap:56px}
+  .faq details{break-inside:avoid}
+  .quote .wrap{gap:72px}
+  section{padding:88px 0}
+}
+@media (min-width:1700px){
+  .wrap{max-width:1560px}
+  h1{font-size:64px}
+  h2{font-size:48px}
+  .hero .hero-logo{max-width:380px}
+}
