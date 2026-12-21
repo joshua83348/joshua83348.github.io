@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Careers: Tree Service Sales Representative | Stumpy's Tree and Land Services</title>
-<meta name="claude:search" content="Careers page for Stumpy's Tree and Land Services in Jacksonville, Florida. Lists the open Tree Service Sales Representative (door to door) job with pay, duties, qualifications and schedule, and how to apply by email or phone. Dark green and gold page with a cream content area.">
+<meta name="claude:search" content="Careers page for Stumpy's Tree and Land Services in Jacksonville, Florida. Lists the open Tree Service Sales Representative (door to door) job with pay, duties, qualifications and schedule, and how to apply with the online application form, by email or by phone. Dark green and gold page with a cream content area.">
 <meta name="description" content="Now hiring: Tree Service Sales Representative, door to door, in Jacksonville, FL. $15 an hour + 7% commission to start. Apply at Sales@stumpys.net or (386) 690-6768.">
 <link rel="canonical" href="https://stumpys.net/careers">
 <meta name="theme-color" content="#16340a">
@@ -30,7 +30,7 @@
   "hiringOrganization": {"@type": "Organization", "@id": "https://stumpys.net/#business", "name": "Stumpy's Tree and Land Services", "sameAs": "https://stumpys.net/", "logo": "https://stumpys.net/img/logo-hero.png"},
   "jobLocation": {"@type": "Place", "address": {"@type": "PostalAddress", "addressLocality": "Jacksonville", "addressRegion": "FL", "postalCode": "32223", "addressCountry": "US"}},
   "baseSalary": {"@type": "MonetaryAmount", "currency": "USD", "value": {"@type": "QuantitativeValue", "value": 15, "unitText": "HOUR"}},
-  "directApply": false
+  "directApply": true
 }
 </script>
 <script type="application/ld+json">
@@ -74,7 +74,7 @@
     <h1>Careers at Stumpy's</h1>
     <p class="lead">Good Work, Fair Prices. We're a young, fast-growing tree company in Mandarin, Jacksonville, building the founding team that will help lead us into the future.</p>
     <div class="btns">
-      <a class="btn btn-gold" href="mailto:Sales@stumpys.net?subject=Application%3A%20Tree%20Service%20Sales%20Representative">Email Your Application</a>
+      <a class="btn btn-gold" href="#apply">Apply Online</a>
       <a class="btn btn-line" href="tel:+13866906768">Call (386) 690-6768</a>
     </div>
   </div>
@@ -133,12 +133,36 @@
 </section>
 
 <section class="quote" id="apply">
-  <div class="wrap" style="grid-template-columns:1fr">
+  <div class="wrap">
     <div>
-      <h2>How to Apply</h2>
-      <p class="lead">Email <a href="mailto:Sales@stumpys.net?subject=Application%3A%20Tree%20Service%20Sales%20Representative">Sales@stumpys.net</a> with a brief introduction and a summary of your tree industry experience, or call us.</p>
+      <h2>Apply Online</h2>
+      <p class="lead">Fill out the short application and we'll contact you within a few business days.</p>
+      <p>Prefer to apply another way? Email <a href="mailto:Sales@stumpys.net?subject=Application%3A%20Tree%20Service%20Sales%20Representative">Sales@stumpys.net</a> with a brief introduction and a summary of your tree industry experience, or call us.</p>
       <a class="phone-big" href="tel:+13866906768">(386) 690-6768</a>
     </div>
+    <form id="apply-form" data-stumpy action="https://formspree.io/f/xgodpryb" method="POST" novalidate>
+      <input type="hidden" name="_subject" value="New job application from stumpys.net">
+      <input type="hidden" name="Form" value="Job application">
+      <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+      <div class="field"><label for="position">Position</label><select id="position" name="Position" required><option>Tree Service Sales Representative – Door to Door</option></select></div>
+      <div class="row">
+        <div class="field"><label for="name">Full name</label><input id="name" name="Name" autocomplete="name" required></div>
+        <div class="field"><label for="phone">Phone number</label><input id="phone" name="Phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(904) 555-1234" required><div class="err">Please enter a 10-digit phone number.</div></div>
+      </div>
+      <div class="field"><label for="email">Email</label><input id="email" name="Email" type="email" autocomplete="email" required></div>
+      <div class="row">
+        <div class="field"><label for="license">Valid driver's license?</label><select id="license" name="Valid driver's license" required><option value="">Choose one</option><option>Yes</option><option>No</option></select></div>
+        <div class="field"><label for="availability">Availability</label><select id="availability" name="Availability" required><option value="">Choose one</option><option>Full-time</option><option>Part-time</option><option>Either</option></select></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="tree-exp">Tree care industry experience</label><select id="tree-exp" name="Tree care industry experience" required><option value="">Choose one</option><option>Less than 1 year</option><option>1 to 2 years</option><option>3 to 5 years</option><option>6 or more years</option></select></div>
+        <div class="field"><label for="est-exp">Experience estimating tree work</label><select id="est-exp" name="Estimating experience" required><option value="">Choose one</option><option>Less than 1 year</option><option>1 to 2 years</option><option>3 to 5 years</option><option>6 or more years</option></select></div>
+      </div>
+      <div class="field"><label for="note">A short note about you</label><textarea id="note" name="Note" placeholder="Past tree or sales jobs, certifications, when you can start."></textarea></div>
+      <button class="btn btn-gold" type="submit">Submit My Application</button>
+      <div class="form-msg" id="form-ok" role="status"><h3>Application sent</h3><p>Thanks for applying. We'll contact you within a few business days.</p></div>
+      <div class="form-msg" id="form-fail" role="alert"><h3>That didn't go through</h3><p>Please email Sales@stumpys.net or call (386) 690-6768.</p></div>
+    </form>
   </div>
 </section>
 </main>
@@ -185,7 +209,7 @@
 
 <nav class="actionbar" aria-label="Quick contact">
   <a class="main" href="tel:+13866906768">Call</a>
-  <a href="mailto:Sales@stumpys.net?subject=Application%3A%20Tree%20Service%20Sales%20Representative">Apply</a>
+  <a href="#apply">Apply</a>
 </nav>
 
 <script src="js/site.js"></script>
