@@ -1,6 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<!-- Google tag (gtag.js) for Google Ads conversion tracking -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18631652061"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-18631652061');
+  // Google Ads conversion: Website phone link click
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="tel:"]');
+    if (a) gtag('event', 'conversion', { send_to: 'AW-18631652061/JbIgCNi1tdIdEN3lobRF', value: 1.0, currency: 'USD', transport_type: 'beacon' });
+  }, true);
+  // Google Ads conversion: Website quote form submit (called by js/site.js after a successful estimate request)
+  window.stumpysQuoteConversion = function () {
+    gtag('event', 'conversion', { send_to: 'AW-18631652061/DphZCNW1tdIdEN3lobRF', value: 1.0, currency: 'USD', transport_type: 'beacon' });
+  };
+</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tree Removal in Mandarin, Jacksonville FL | Stumpy&#x27;s Tree and Land Services</title>

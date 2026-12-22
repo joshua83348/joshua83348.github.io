@@ -28,6 +28,7 @@
           if (!r.ok) throw new Error('bad');
           [...form.children].forEach(c => { if (c !== ok) c.style.display = 'none'; });
           ok.style.display = 'block';
+          if (form.id === 'estimate-form' && typeof window.stumpysQuoteConversion === 'function') window.stumpysQuoteConversion();
         })
         .catch(() => {
           fail.style.display = 'block';
