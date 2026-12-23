@@ -386,5 +386,20 @@
 </nav>
 
 <script src="js/site.js"></script>
+<script>
+  // Arrivals from stumpys.net/estimate: open on the free estimate form and keep the address as stumpys.net/estimate
+  (function () {
+    var go;
+    try { go = sessionStorage.getItem('stumpysGo'); sessionStorage.removeItem('stumpysGo'); } catch (e) {}
+    if (go !== 'estimate') return;
+    var t = document.getElementById('estimate');
+    if (!t) return;
+    if (history.replaceState) history.replaceState(null, '', '/estimate');
+    var go2 = function () { var h = document.documentElement, b = h.style.scrollBehavior; h.style.scrollBehavior = 'auto'; t.scrollIntoView(); h.style.scrollBehavior = b; };
+    go2();
+    var y = window.scrollY;
+    window.addEventListener('load', function () { if (Math.abs(window.scrollY - y) < 5) go2(); });
+  })();
+</script>
 </body>
 </html>
