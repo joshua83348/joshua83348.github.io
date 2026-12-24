@@ -13,6 +13,12 @@
     var a = e.target.closest && e.target.closest('a[href^="tel:"]');
     if (a) gtag('event', 'conversion', { send_to: 'AW-18631652061/JbIgCNi1tdIdEN3lobRF', value: 1.0, currency: 'USD', transport_type: 'beacon' });
   }, true);
+  // Google Ads conversion: Website text us tap
+  var TEXT_TAP_LABEL = 'e16gCKav9tMdEN3lobRF';
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="sms:"]');
+    if (a && TEXT_TAP_LABEL) gtag('event', 'conversion', { send_to: 'AW-18631652061/' + TEXT_TAP_LABEL, value: 1.0, currency: 'USD', transport_type: 'beacon' });
+  }, true);
   // Google Ads conversion: Website quote form submit (called by js/site.js after a successful estimate request)
   window.stumpysQuoteConversion = function () {
     gtag('event', 'conversion', { send_to: 'AW-18631652061/DphZCNW1tdIdEN3lobRF', value: 1.0, currency: 'USD', transport_type: 'beacon' });
@@ -20,8 +26,8 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Careers: Tree Removal Sales Rep, Base Pay + Commission | Stumpy's Tree and Land Services</title>
-<meta name="claude:search" content="Careers page for Stumpy's Tree and Land Services in Jacksonville, Florida. Lists the open Tree Removal Sales Rep, Base Pay + Commission job (door to door tree removal sales, full-time or part-time) with base pay, commission, duties, qualifications and schedule, and how to apply with the online application form, by email or by phone. Dark green and gold page with a cream content area.">
+<title>Careers: Tree Removal Sales Rep, Base Pay + Commission | Stumpy's Tree &amp; Land Services</title>
+<meta name="claude:search" content="Careers page for Stumpy's Tree &amp; Land Services in Jacksonville, Florida. Lists the open Tree Removal Sales Rep, Base Pay + Commission job (door to door tree removal sales, full-time or part-time) with base pay, commission, duties, qualifications and schedule, and how to apply with the online application form, by email or by phone. Dark green and gold page with a cream content area.">
 <meta name="description" content="Now hiring: Tree Removal Sales Rep, Base Pay + Commission, in Jacksonville, FL 32223. $15/hr + 7% commission on the tree jobs you sell, full-time or part-time. Apply at Sales@stumpys.net or (386) 690-6768.">
 <link rel="canonical" href="https://stumpys.net/careers">
 <meta name="theme-color" content="#16340a">
@@ -29,22 +35,22 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Now Hiring: Tree Removal Sales Rep, Base Pay + Commission">
-<meta property="og:description" content="Join Stumpy's Tree and Land Services in Jacksonville. $15/hr + 7% commission on the tree jobs you sell. Full-time or part-time.">
+<meta property="og:description" content="Join Stumpy's Tree &amp; Land Services in Jacksonville. $15/hr + 7% commission on the tree jobs you sell. Full-time or part-time.">
 <meta property="og:url" content="https://stumpys.net/careers">
 <meta property="og:image" content="https://stumpys.net/img/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site-20261219.css?v=7">
+<link rel="stylesheet" href="css/site-20261219.css?v=8">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "JobPosting",
   "title": "Tree Removal Sales Rep, Base Pay + Commission",
-  "description": "Stumpy's Tree and Land Services is hiring a Tree Removal Sales Rep to walk neighborhoods door to door around active job sites, give homeowners on-the-spot estimates and schedule tree removal jobs. Base pay is $15/hr: full-time is $525 to $600 a week for 35 to 40 hours, and part-time is 20 to 30 hours a week. Commission starts at 7% on the tree jobs you sell, moves to 10% after your first 90 days when you meet your sales targets, and can grow to 15%. Commission is earned when the job is completed and paid in full, then paid weekly. Job sizes vary, and commission isn't guaranteed.",
+  "description": "Stumpy's Tree & Land Services is hiring a Tree Removal Sales Rep to walk neighborhoods door to door around active job sites, give homeowners on-the-spot estimates and schedule tree removal jobs. Base pay is $15/hr: full-time is $525 to $600 a week for 35 to 40 hours, and part-time is 20 to 30 hours a week. Commission starts at 7% on the tree jobs you sell, moves to 10% after your first 90 days when you meet your sales targets, and can grow to 15%. Commission is earned when the job is completed and paid in full, then paid weekly. Job sizes vary, and commission isn't guaranteed.",
   "datePosted": "2026-12-24",
   "employmentType": ["FULL_TIME", "PART_TIME"],
-  "hiringOrganization": {"@type": "Organization", "@id": "https://stumpys.net/#business", "name": "Stumpy's Tree and Land Services", "sameAs": "https://stumpys.net/", "logo": "https://stumpys.net/img/logo-hero.png"},
+  "hiringOrganization": {"@type": "Organization", "@id": "https://stumpys.net/#business", "name": "Stumpy's Tree & Land Services", "sameAs": "https://stumpys.net/", "logo": "https://stumpys.net/img/logo-hero.png"},
   "jobLocation": {"@type": "Place", "address": {"@type": "PostalAddress", "addressLocality": "Jacksonville", "addressRegion": "FL", "postalCode": "32223", "addressCountry": "US"}},
   "baseSalary": {"@type": "MonetaryAmount", "currency": "USD", "value": {"@type": "QuantitativeValue", "value": 15, "unitText": "HOUR"}},
   "directApply": true
@@ -72,12 +78,12 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="./" aria-label="Stumpy's Tree and Land Services home"><span>Stumpy's<small>Tree and Land Services</small></span>
+    <a class="brand" href="./" aria-label="Stumpy's Tree &amp; Land Services home"><span>Stumpy's<small>Tree &amp; Land Services</small></span>
     </a>
     <nav class="nav" aria-label="Main">
       <div class="nav-links" id="site-menu">
         <a href="/">Home</a>
-        <a href="/tree-removal">Tree removal</a>
+        <a href="/treeremoval">Tree removal</a>
         <a href="/#services">Services</a>
         <a href="/estimate">Free estimate</a>
         <a href="/#faq">FAQ</a>
@@ -185,6 +191,7 @@
         <div class="field"><label for="est-exp">Experience estimating tree work</label><select id="est-exp" name="Estimating experience" required><option value="">Choose one</option><option>Less than 1 year</option><option>1 to 2 years</option><option>3 to 5 years</option><option>6 or more years</option></select></div>
       </div>
       <div class="field"><label for="note">A short note about you</label><textarea id="note" name="Note" placeholder="Past tree or sales jobs, certifications, when you can start."></textarea></div>
+      <div class="field check"><input type="checkbox" id="text-ok" data-yes="Yes. I agree to receive text messages from Stumpy's Tree &amp; Land Services at the number I gave about my job application. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of applying or being hired. See our Privacy Policy."><label for="text-ok">I agree to receive text messages from Stumpy's Tree &amp; Land Services at the number I gave about my job application. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of applying or being hired. See our <a href="/privacy">Privacy Policy</a>.</label><input type="hidden" name="Text consent" value="No"></div>
       <button class="btn btn-gold" type="submit">Submit My Application</button>
       <div class="form-msg" id="form-ok" role="status"><h3>Application sent</h3><p>Thanks for applying. We'll contact you within a few business days.</p></div>
       <div class="form-msg" id="form-fail" role="alert"><h3>That didn't go through</h3><p>Please email Sales@stumpys.net or call (386) 690-6768.</p></div>
@@ -197,7 +204,7 @@
   <div class="wrap">
     <div>
       <img class="foot-logo" src="img/logo-hero.png" width="720" height="678" alt="" loading="lazy">
-      <h3>Stumpy's Tree and Land Services</h3>
+      <h3>Stumpy's Tree &amp; Land Services</h3>
       <p>Tree removal, stump grinding and storm cleanup in Mandarin and Jacksonville, FL.</p>
       <p class="follow-h">Follow Stumpy's</p>
       <ul class="social">
@@ -229,9 +236,9 @@
     <div>
       <h3>Areas we serve</h3>
       <p>Duval, St. Johns &amp; Clay Counties, within about 20 miles of Mandarin.</p>
-      <ul><li><a href="tree-service-mandarin">Mandarin</a></li><li><a href="tree-service-st-johns-fruit-cove">St. Johns and Fruit Cove</a></li><li><a href="tree-service-orange-park-clay-county">Orange Park and Clay County</a></li></ul>
+      <ul><li><a href="mandarin">Mandarin</a></li><li><a href="stjohns">St. Johns and Fruit Cove</a></li><li><a href="orangepark">Orange Park and Clay County</a></li></ul>
     </div>
-    <p class="legal">&copy; <span class="yr">2026</span> Stumpy's Tree and Land Services. Jacksonville, Florida.</p>
+    <p class="legal">&copy; <span class="yr">2026</span> Stumpy's Tree &amp; Land Services, the business name of Stumpy's Stump Grinding LLC. Jacksonville, Florida. <a href="/privacy">Privacy Policy</a></p>
   </div>
 </footer>
 
@@ -240,6 +247,6 @@
   <a href="#apply">Apply</a>
 </nav>
 
-<script src="js/site.js?v=2"></script>
+<script src="js/site.js?v=20261224"></script>
 </body>
 </html>

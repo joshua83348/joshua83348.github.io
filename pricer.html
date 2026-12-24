@@ -13,6 +13,12 @@
     var a = e.target.closest && e.target.closest('a[href^="tel:"]');
     if (a) gtag('event', 'conversion', { send_to: 'AW-18631652061/JbIgCNi1tdIdEN3lobRF', value: 1.0, currency: 'USD', transport_type: 'beacon' });
   }, true);
+  // Google Ads conversion: Website text us tap
+  var TEXT_TAP_LABEL = 'e16gCKav9tMdEN3lobRF';
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="sms:"]');
+    if (a && TEXT_TAP_LABEL) gtag('event', 'conversion', { send_to: 'AW-18631652061/' + TEXT_TAP_LABEL, value: 1.0, currency: 'USD', transport_type: 'beacon' });
+  }, true);
   // Google Ads conversion: Website quote form submit (called by js/site.js after a successful estimate request)
   window.stumpysQuoteConversion = function () {
     gtag('event', 'conversion', { send_to: 'AW-18631652061/DphZCNW1tdIdEN3lobRF', value: 1.0, currency: 'USD', transport_type: 'beacon' });
@@ -20,19 +26,19 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stump Grinding Cost Estimator, Jacksonville FL | Stumpy's Tree and Land Services</title>
+<title>Stump Grinding Cost Estimator, Jacksonville FL | Stumpy's Tree &amp; Land Services</title>
 <meta name="claude:search" content="Stump grinding price estimator for a Jacksonville, Florida tree company. Visitors add each stump by diameter and tree type, see an estimated price range and total, then send their address to book. Dark green and gold page with a cream header, a stump list and a running total.">
 <meta name="description" content="Price your stump grinding in Jacksonville, FL in a minute. Add each stump's size and tree type for an instant estimate range, then send your address to book.">
 <link rel="canonical" href="https://stumpys.net/pricer">
 <meta name="theme-color" content="#16340a">
 <link rel="icon" href="favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta property="og:title" content="Stump Grinding Estimator | Stumpy's Tree and Land Services">
+<meta property="og:title" content="Stump Grinding Estimator | Stumpy's Tree &amp; Land Services">
 <meta property="og:image" content="https://stumpys.net/img/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site-20261219.css?v=7">
+<link rel="stylesheet" href="css/site-20261219.css?v=8">
 <style>
   .calc{max-width:760px}
   .add{background:var(--sand);border:1px solid var(--line);border-radius:8px;padding:24px;margin:20px 0}
@@ -64,12 +70,12 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="./" aria-label="Stumpy's Tree and Land Services home"><span>Stumpy's<small>Tree and Land Services</small></span>
+    <a class="brand" href="./" aria-label="Stumpy's Tree &amp; Land Services home"><span>Stumpy's<small>Tree &amp; Land Services</small></span>
     </a>
     <nav class="nav" aria-label="Main">
       <div class="nav-links" id="site-menu">
         <a href="/">Home</a>
-        <a href="/tree-removal">Tree removal</a>
+        <a href="/treeremoval">Tree removal</a>
         <a href="/#services">Services</a>
         <a href="/estimate">Free estimate</a>
         <a href="/#faq">FAQ</a>
@@ -138,7 +144,8 @@
           <div class="field"><label for="cust-zip">ZIP</label><input id="cust-zip" name="Zip" autocomplete="postal-code" inputmode="numeric" maxlength="5"></div>
         </div>
         <div class="field"><label for="cust-notes">Anything else? (optional)</label><textarea id="cust-notes" name="Notes" placeholder="Gate code, dogs in the yard, how deep you want it ground..."></textarea></div>
-        <button class="btn btn-gold" type="submit">Send My Estimate Request</button>
+        <div class="field check"><input type="checkbox" id="text-ok" data-yes="Yes. I agree to receive text messages, including automated ones, from Stumpy's Tree &amp; Land Services at the number I gave about my estimate and job, such as scheduling, updates and a review request. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of purchase. See our Privacy Policy."><label for="text-ok">I agree to receive text messages, including automated ones, from Stumpy's Tree &amp; Land Services at the number I gave about my estimate and job, such as scheduling, updates and a review request. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of purchase. See our <a href="/privacy">Privacy Policy</a>.</label><input type="hidden" name="Text consent" value="No"></div>
+      <button class="btn btn-gold" type="submit">Send My Estimate Request</button>
         <p class="small" style="margin-top:12px">We'll get back to you within 24 hours to confirm.</p>
         <div class="form-msg" id="form-ok" role="status"><h3>Request sent</h3><p>We'll review your stump list and reach out within 24 hours to set a time.</p></div>
         <div class="form-msg" id="form-fail" role="alert"><h3>That didn't go through</h3><p>Please call or text (386) 690-6768 and we'll take it from there.</p></div>
@@ -152,7 +159,7 @@
   <div class="wrap">
     <div>
       <img class="foot-logo" src="img/logo-hero.png" width="720" height="678" alt="" loading="lazy">
-      <h3>Stumpy's Tree and Land Services</h3>
+      <h3>Stumpy's Tree &amp; Land Services</h3>
       <p>Tree removal, stump grinding and storm cleanup in Mandarin and Jacksonville, FL.</p>
       <p class="follow-h">Follow Stumpy's</p>
       <ul class="social">
@@ -176,7 +183,7 @@
       <h3>More</h3>
       <ul>
         <li><a href="./">Home</a></li>
-        <li><a href="tree-removal">Tree removal in Jacksonville</a></li>
+        <li><a href="treeremoval">Tree removal in Jacksonville</a></li>
         <li><a href="careers">Careers</a></li>
         <li><a href="https://g.page/r/CcPr2UFdQb5REBM/review">Leave Us A Google Review</a></li>
       </ul>
@@ -184,9 +191,9 @@
     <div>
       <h3>Areas we serve</h3>
       <p>Duval, St. Johns &amp; Clay Counties, within about 20 miles of Mandarin.</p>
-      <ul><li><a href="tree-service-mandarin">Mandarin</a></li><li><a href="tree-service-st-johns-fruit-cove">St. Johns and Fruit Cove</a></li><li><a href="tree-service-orange-park-clay-county">Orange Park and Clay County</a></li></ul>
+      <ul><li><a href="mandarin">Mandarin</a></li><li><a href="stjohns">St. Johns and Fruit Cove</a></li><li><a href="orangepark">Orange Park and Clay County</a></li></ul>
     </div>
-    <p class="legal">&copy; <span class="yr">2026</span> Stumpy's Tree and Land Services. Jacksonville, Florida.</p>
+    <p class="legal">&copy; <span class="yr">2026</span> Stumpy's Tree &amp; Land Services, the business name of Stumpy's Stump Grinding LLC. Jacksonville, Florida. <a href="/privacy">Privacy Policy</a></p>
   </div>
 </footer>
 
@@ -262,6 +269,6 @@
   }
 }
 </script>
-<script src="js/site.js?v=2"></script>
+<script src="js/site.js?v=20261224"></script>
 </body>
 </html>

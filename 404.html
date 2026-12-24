@@ -13,6 +13,12 @@
     var a = e.target.closest && e.target.closest('a[href^="tel:"]');
     if (a) gtag('event', 'conversion', { send_to: 'AW-18631652061/JbIgCNi1tdIdEN3lobRF', value: 1.0, currency: 'USD', transport_type: 'beacon' });
   }, true);
+  // Google Ads conversion: Website text us tap
+  var TEXT_TAP_LABEL = 'e16gCKav9tMdEN3lobRF';
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="sms:"]');
+    if (a && TEXT_TAP_LABEL) gtag('event', 'conversion', { send_to: 'AW-18631652061/' + TEXT_TAP_LABEL, value: 1.0, currency: 'USD', transport_type: 'beacon' });
+  }, true);
   // Google Ads conversion: Website quote form submit (called by js/site.js after a successful estimate request)
   window.stumpysQuoteConversion = function () {
     gtag('event', 'conversion', { send_to: 'AW-18631652061/DphZCNW1tdIdEN3lobRF', value: 1.0, currency: 'USD', transport_type: 'beacon' });
@@ -20,11 +26,11 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Page not found | Stumpy's Tree and Land Services</title>
+<title>Page not found | Stumpy's Tree &amp; Land Services</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.png" type="image/png">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/css/site-20261219.css?v=7">
+<link rel="stylesheet" href="/css/site-20261219.css?v=8">
 </head>
 <body>
 <div class="topbar">
@@ -34,10 +40,10 @@
   </div>
 </div>
 
-<header class="top"><div class="wrap"><a class="brand" href="/"><span>Stumpy's<small>Tree and Land Services</small></span></a><nav class="nav" aria-label="Main">
+<header class="top"><div class="wrap"><a class="brand" href="/"><span>Stumpy's<small>Tree &amp; Land Services</small></span></a><nav class="nav" aria-label="Main">
       <div class="nav-links" id="site-menu">
         <a href="/">Home</a>
-        <a href="/tree-removal">Tree removal</a>
+        <a href="/treeremoval">Tree removal</a>
         <a href="/#services">Services</a>
         <a href="/estimate">Free estimate</a>
         <a href="/#faq">FAQ</a>
@@ -50,7 +56,8 @@
 <h1>That page isn't here</h1>
 <p class="lead">It may have moved. Head back to the home page, or call or text (386) 690-6768 for a free tree removal estimate.</p>
 <div class="btns"><a class="btn btn-gold" href="/">Go To The Home Page</a><a class="btn btn-line" href="tel:+13866906768">Call (386) 690-6768</a></div>
+<p class="small" style="margin-top:28px">&copy; 2026 Stumpy's Tree &amp; Land Services, the business name of Stumpy's Stump Grinding LLC. Jacksonville, Florida. <a href="/privacy" style="color:inherit">Privacy Policy</a></p>
 </div></section></main>
-<script src="/js/site.js?v=2"></script>
+<script src="/js/site.js?v=20261224"></script>
 </body>
 </html>

@@ -21,6 +21,8 @@
       const missing = [...form.querySelectorAll('[required]')].find(f => !f.value.trim());
       if (missing) { missing.focus(); return; }
       if (phone && phone.value.replace(/\D/g, '').length !== 10) { if (err) err.style.display = 'block'; phone.focus(); return; }
+      const box = form.querySelector('#text-ok');
+      if (box) form.elements['Text consent'].value = box.checked ? box.dataset.yes : 'No';
       const btn = form.querySelector('button[type=submit]');
       if (btn) { btn.disabled = true; btn.textContent = 'Sending...'; }
       fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })

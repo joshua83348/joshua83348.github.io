@@ -297,3 +297,8 @@ footer ul.social svg{width:22px;height:22px;fill:currentColor}
   .top.menu-open .nav-links a{display:block;padding:14px 0;font-size:18px;line-height:24px;border-top:1px solid rgba(255,255,255,.15)}
   .top.menu-open .nav-links a:first-child{border-top:0}
 }
+
+/* Texting consent box on the estimate forms */
+.check{display:flex;gap:12px;align-items:flex-start}
+.check input{flex:none;width:22px;height:22px;min-height:0;margin:2px 0 0;padding:0;accent-color:var(--brand)}
+.check label{margin:0;font-weight:400;font-size:15px;line-height:1.45}

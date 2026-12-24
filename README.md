@@ -3,7 +3,7 @@
 Website for Stumpy's Tree and Land Services (GitHub Pages, custom domain in CNAME).
 
 - index.html: home page (tree removal focus)
-- tree-removal.html: tree removal service page
+- treeremoval.html: tree removal service page
 - pricer.html: stump grinding estimator (same pricing formula as before)
 - css/site.css, js/site.js: shared styles and form script (Formspree)
 - img/: logo.png (600 px mascot logo, from Canva "LOGO Google - Green"), logo-160.png (header), og.jpg social preview
