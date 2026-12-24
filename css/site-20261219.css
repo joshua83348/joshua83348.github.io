@@ -280,3 +280,20 @@ footer ul.social li{margin:0}
 footer ul.social a{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--gold);color:var(--black);transition:background .2s,transform .15s}
 footer ul.social a:hover{background:var(--gold2);transform:translateY(-2px)}
 footer ul.social svg{width:22px;height:22px;fill:currentColor}
+/* top menu: links grouped so phones can open them from the menu button */
+.nav-links{display:flex;align-items:center;gap:22px}
+.menu-btn{display:none}
+@media (max-width:900px){
+  .nav{gap:12px}
+  .nav-links{display:none}
+  .nav .call{display:inline-flex;align-items:center;height:44px;padding-top:0;padding-bottom:0}
+  .menu-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;background:transparent;border:2px solid var(--gold);border-radius:4px;color:var(--cream);cursor:pointer}
+  .menu-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round}
+  .menu-btn .i-close{display:none}
+  .top.menu-open .menu-btn .i-open{display:none}
+  .top.menu-open .menu-btn .i-close{display:block}
+  .menu-btn:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
+  .top.menu-open .nav-links{display:flex;flex-direction:column;align-items:stretch;gap:0;position:absolute;left:0;right:0;top:calc(100% + 4px);background:var(--brand);border-bottom:4px solid var(--gold);padding:4px 20px 8px;box-shadow:0 8px 16px rgba(0,0,0,.25)}
+  .top.menu-open .nav-links a{display:block;padding:14px 0;font-size:18px;line-height:24px;border-top:1px solid rgba(255,255,255,.15)}
+  .top.menu-open .nav-links a:first-child{border-top:0}
+}

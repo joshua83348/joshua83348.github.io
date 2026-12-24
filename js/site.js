@@ -37,3 +37,22 @@
     });
   });
 }
+
+// Phone menu button: opens the top menu links; closes on a link tap, a tap outside, Escape, or a wider screen
+{
+  const top = document.querySelector('header.top');
+  const btn = top && top.querySelector('.menu-btn');
+  const menu = document.getElementById('site-menu');
+  if (btn && menu) {
+    const set = open => {
+      top.classList.toggle('menu-open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    };
+    btn.addEventListener('click', e => { e.stopPropagation(); set(!top.classList.contains('menu-open')); });
+    menu.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+    document.addEventListener('click', e => { if (top.classList.contains('menu-open') && !top.contains(e.target)) set(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && top.classList.contains('menu-open')) { set(false); btn.focus(); } });
+    window.addEventListener('resize', () => { if (window.innerWidth > 900) set(false); });
+  }
+}
