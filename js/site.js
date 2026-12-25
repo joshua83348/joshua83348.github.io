@@ -14,6 +14,8 @@
     const err = form.querySelector('.err');
     const ok = form.querySelector('#form-ok');
     const fail = form.querySelector('#form-fail');
+    const subject = form.elements['_subject'];
+    const title = subject ? subject.value : '';
     if (phone) phone.addEventListener('input', e => { e.target.value = fmt(e.target.value); if (err) err.style.display = 'none'; });
 
     form.addEventListener('submit', e => {
@@ -23,6 +25,11 @@
       if (phone && phone.value.replace(/\D/g, '').length !== 10) { if (err) err.style.display = 'block'; phone.focus(); return; }
       const box = form.querySelector('#text-ok');
       if (box) form.elements['Text consent'].value = box.checked ? box.dataset.yes : 'No';
+      if (subject) { // email title, like "Customer quote request: Jane Smith, Tree removal, 32223"
+        const val = n => (form.elements[n] ? form.elements[n].value : '').replace(/\s+/g, ' ').trim().slice(0, 45);
+        const parts = [val('Name'), val('Service') || val('Position'), val('Address') || val('Zip')].filter(Boolean);
+        subject.value = title + (parts.length ? ': ' + parts.join(', ') : '');
+      }
       const btn = form.querySelector('button[type=submit]');
       if (btn) { btn.disabled = true; btn.textContent = 'Sending...'; }
       fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
