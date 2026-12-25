@@ -63,6 +63,20 @@
   ]
 }
 </script>
+<style>
+  /* job photos: under the matching words on phones, in the right column on wider screens */
+  @media (max-width:860px){.page-head .wrap{gap:24px}}
+  @media (min-width:861px){
+    .photos{max-width:1180px}
+    .duo{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);grid-template-rows:auto 1fr;column-gap:48px}
+    .duo>div{grid-column:1}
+    .duo>.team{grid-column:2;grid-row:1/span 2}
+    .duo>div:first-child h2{margin-top:0}
+    .duo+.duo{margin-top:64px}
+  }
+  @media (min-width:1300px){.photos{max-width:1360px}.duo{column-gap:72px}}
+  @media (min-width:1700px){.photos{max-width:1560px}}
+</style>
 </head>
 <body>
 
@@ -93,8 +107,9 @@
 </header>
 
 <main>
-<section class="page-head">
+<section class="page-head split">
   <div class="wrap">
+    <div>
     <p class="crumbs"><a href="./">Home</a> / Tree removal</p>
     <h1>Backyard tree removal in Jacksonville</h1>
     <p class="lead">From a 72-foot tracked spider lift that is about 35 inches wide with the basket off. We cut the tree down in controlled pieces, and debris haul-off is available.</p>
@@ -102,11 +117,15 @@
       <a class="btn btn-gold" href="tel:+19045496266">Call (904) 549-6266</a>
       <a class="btn btn-line" href="mailto:Sales@stumpys.net">Email Us Photos</a>
     </div>
+    </div>
+    <figure class="team"><img src="img/treeremovallift720.webp" srcset="img/treeremovallift720.webp 720w, img/treeremovallift1080.webp 1080w" sizes="(max-width:860px) calc(100vw - 40px), (max-width:1699px) 551px, 641px" width="720" height="540" alt="Red tracked lift reaching over a roof, with a worker in the basket beside a tall tree" fetchpriority="high"></figure>
   </div>
 </section>
 
 <section class="cream">
-  <div class="wrap prose">
+  <div class="wrap prose photos">
+    <div class="duo">
+    <div>
     <h2>Trees we take down</h2>
     <ul>
       <li>Oaks, pines, palms, magnolias and other Northeast Florida trees</li>
@@ -115,7 +134,9 @@
       <li>Trees in fenced backyards where a bucket truck can't reach</li>
       <li>Storm-damaged and hurricane-downed trees</li>
     </ul>
-
+    </div>
+    <figure class="team"><img src="img/treeremovalyard720.webp" srcset="img/treeremovalyard720.webp 720w, img/treeremovalyard1080.webp 1080w" sizes="(max-width:860px) calc(100vw - 40px), (max-width:1699px) 551px, 641px" width="720" height="540" alt="Large tree standing close to a house inside a fenced backyard" loading="lazy"></figure>
+    <div>
     <h2>What we do</h2>
     <ul>
       <li>A free estimate, from photos or in person</li>
@@ -124,12 +145,20 @@
       <li>An estimate that shows what's in the price, including any cleanup</li>
       <li>Stump grinding, if you want it, priced separately and done the same visit when possible</li>
     </ul>
+    </div>
+    </div>
 
+    <div class="duo">
+    <div>
     <h2>Why a lift instead of a crane or climber</h2>
     <p>Our CMC tracked spider lift is about 35 inches wide with the basket off and runs on rubber tracks. It sets up on outriggers next to the tree. With up to 72 feet of working height, it reaches over roofs, pools and fences. That lets us cut many backyard trees down without bringing in a crane. If your tree truly needs one, we'll say so at the estimate, before any work starts.</p>
-
+    </div>
+    <figure class="team"><img src="img/treeremovalsetup720.webp" srcset="img/treeremovalsetup720.webp 720w, img/treeremovalsetup830.webp 830w" sizes="(max-width:860px) calc(100vw - 40px), (max-width:1699px) 551px, 641px" width="720" height="540" alt="Red tracked lift set up on its outriggers in a grassy backyard" loading="lazy"></figure>
+    <div>
     <h2>How to get a price fast</h2>
     <p>Email two or three photos to <a href="mailto:Sales@stumpys.net">Sales@stumpys.net</a>: one of the whole tree, one of what's under it, and one of the path from the street (with your gate). Add your address and we'll get back to you with a ballpark, then confirm in person if the job needs it.</p>
+    </div>
+    </div>
   </div>
 </section>
 
