@@ -128,8 +128,10 @@
 
     <div id="request">
       <h2 style="font-size:26px">Step 2: send your request</h2>
-      <form id="estimate-form" action="https://formspree.io/f/xgodpryb" method="POST" novalidate>
-        <input type="hidden" name="_subject" value="Customer quote request">
+      <form id="estimate-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+        <input type="hidden" name="access_key" value="7b41c79f-782a-491c-ba51-564b020162f1">
+        <input type="hidden" name="from_name" value="Stumpy's Website">
+        <input type="hidden" name="subject" value="Customer quote request">
         <input type="hidden" name="Service" value="Stump grinding">
         <input type="hidden" name="Stump Details" id="stump-data">
         <input type="hidden" name="Estimated Range" id="stump-range">
@@ -269,6 +271,6 @@
   }
 }
 </script>
-<script src="js/site.js?v=20261226"></script>
+<script src="js/site.js?v=20261227"></script>
 </body>
 </html>

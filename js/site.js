@@ -14,7 +14,7 @@
     const err = form.querySelector('.err');
     const ok = form.querySelector('#form-ok');
     const fail = form.querySelector('#form-fail');
-    const subject = form.elements['_subject'];
+    const subject = form.elements['subject'];
     const title = subject ? subject.value : '';
     if (phone) phone.addEventListener('input', e => { e.target.value = fmt(e.target.value); if (err) err.style.display = 'none'; });
 
@@ -30,16 +30,23 @@
         const parts = [val('Name'), val('Service') || val('Position'), val('Address') || val('Zip')].filter(Boolean);
         subject.value = title + (parts.length ? ': ' + parts.join(', ') : '');
       }
+      const reply = form.elements['replyto'];
+      if (reply) { // job form: Reply in the email goes to the applicant
+        reply.value = form.elements['Email'].value.trim();
+        reply.disabled = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(reply.value);
+      }
+      const data = new FormData(form);
+      data.append('Date sent', new Date().toLocaleString('en-US', { timeZone: 'America/New_York', dateStyle: 'long', timeStyle: 'short' }) + ' Eastern');
       const btn = form.querySelector('button[type=submit]');
       if (btn) { btn.disabled = true; btn.textContent = 'Sending...'; }
-      fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
-        .then(r => {
-          if (!r.ok) throw new Error('bad');
+      fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+        .then(r => r.json().then(d => {
+          if (!r.ok || d.success !== true) throw new Error('bad'); // the form service can say no inside a normal answer
           [...form.children].forEach(c => { if (c !== ok) c.style.display = 'none'; });
           ok.style.display = 'block';
           ok.scrollIntoView({ block: 'center' }); // the form just got much shorter, so bring the message into view
           if (form.id === 'estimate-form' && typeof window.stumpysQuoteConversion === 'function') window.stumpysQuoteConversion();
-        })
+        }))
         .catch(() => {
           fail.style.display = 'block';
           fail.scrollIntoView({ block: 'center' });
