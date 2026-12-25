@@ -30,10 +30,12 @@
           if (!r.ok) throw new Error('bad');
           [...form.children].forEach(c => { if (c !== ok) c.style.display = 'none'; });
           ok.style.display = 'block';
+          ok.scrollIntoView({ block: 'center' }); // the form just got much shorter, so bring the message into view
           if (form.id === 'estimate-form' && typeof window.stumpysQuoteConversion === 'function') window.stumpysQuoteConversion();
         })
         .catch(() => {
           fail.style.display = 'block';
+          fail.scrollIntoView({ block: 'center' });
           if (btn) { btn.disabled = false; btn.textContent = 'Try again'; }
         });
     });
