@@ -131,22 +131,23 @@
       <form id="estimate-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
         <input type="hidden" name="access_key" value="7b41c79f-782a-491c-ba51-564b020162f1">
         <input type="hidden" name="from_name" value="Stumpy's Website">
-        <input type="hidden" name="subject" value="Customer quote request">
-        <input type="hidden" name="Service" value="Stump grinding">
+        <input type="hidden" name="subject" value="Customer Quote Request">
+        <input type="hidden" name="Page" value="Stump Estimator">
+        <input type="hidden" name="Service" value="Stump Grinding">
         <input type="hidden" name="Stump Details" id="stump-data">
-        <input type="hidden" name="Estimated Range" id="stump-range">
+        <input type="hidden" name="Estimated Price Range" id="stump-range">
         <div class="row">
           <div class="field"><label for="cust-name">Your name</label><input id="cust-name" name="Name" autocomplete="name" required></div>
           <div class="field"><label for="cust-phone">Phone number</label><input id="cust-phone" name="Phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(904) 555-1234" required><div class="err">Please enter a 10-digit phone number.</div></div>
         </div>
-        <div class="field"><label for="cust-address">Street address</label><input id="cust-address" name="Street Address" autocomplete="street-address" placeholder="123 Main St" required></div>
+        <div class="field"><label for="cust-address">Street address</label><input id="cust-address" name="Address" autocomplete="street-address" placeholder="123 Main St" required></div>
         <div class="row3">
           <div class="field"><label for="cust-city">City</label><input id="cust-city" name="City" autocomplete="address-level2" value="Jacksonville"></div>
           <div class="field"><label for="cust-state">State</label><input id="cust-state" name="State" autocomplete="address-level1" value="FL"></div>
-          <div class="field"><label for="cust-zip">ZIP</label><input id="cust-zip" name="Zip" autocomplete="postal-code" inputmode="numeric" maxlength="5"></div>
+          <div class="field"><label for="cust-zip">ZIP</label><input id="cust-zip" name="ZIP Code" autocomplete="postal-code" inputmode="numeric" maxlength="5"></div>
         </div>
-        <div class="field"><label for="cust-notes">Anything else? (optional)</label><textarea id="cust-notes" name="Notes" placeholder="Gate code, dogs in the yard, how deep you want it ground..."></textarea></div>
-        <div class="field check"><input type="checkbox" id="text-ok" data-yes="Yes. I agree to receive text messages, including automated ones, from Stumpy's Tree &amp; Land Services at the number I gave about my estimate and job, such as scheduling, updates and a review request. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of purchase. See our Privacy Policy."><label for="text-ok">I agree to receive text messages, including automated ones, from Stumpy's Tree &amp; Land Services at the number I gave about my estimate and job, such as scheduling, updates and a review request. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of purchase. See our <a href="/privacy">Privacy Policy</a>.</label><input type="hidden" name="Text consent" value="No"></div>
+        <div class="field"><label for="cust-notes">Anything else? (optional)</label><textarea id="cust-notes" name="Message" placeholder="Gate code, dogs in the yard, how deep you want it ground..."></textarea></div>
+        <div class="field check"><input type="checkbox" id="text-ok" data-yes="Yes. I agree to receive text messages, including automated ones, from Stumpy's Tree &amp; Land Services at the number I gave about my estimate and job, such as scheduling, updates and a review request. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of purchase. See our Privacy Policy."><label for="text-ok">I agree to receive text messages, including automated ones, from Stumpy's Tree &amp; Land Services at the number I gave about my estimate and job, such as scheduling, updates and a review request. Message frequency varies. Message and data rates may apply. Reply STOP to opt out or HELP for help. Consent is not a condition of purchase. See our <a href="/privacy">Privacy Policy</a>.</label><input type="hidden" name="Text Consent" value="No"></div>
       <button class="btn btn-gold" type="submit">Send My Estimate Request</button>
         <p class="small" style="margin-top:12px">We'll get back to you within 24 hours to confirm.</p>
         <div class="form-msg" id="form-ok" role="status"><h3>Request sent</h3><p>We'll review your stump list and reach out within 24 hours to set a time. Need us sooner? Call <a href="tel:+19045496266">(904) 549-6266</a>.</p></div>
@@ -271,6 +272,6 @@
   }
 }
 </script>
-<script src="js/site.js?v=20261227"></script>
+<script src="js/site.js?v=20261228"></script>
 </body>
 </html>

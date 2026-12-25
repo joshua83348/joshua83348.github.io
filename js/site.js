@@ -24,10 +24,11 @@
       if (missing) { missing.focus(); return; }
       if (phone && phone.value.replace(/\D/g, '').length !== 10) { if (err) err.style.display = 'block'; phone.focus(); return; }
       const box = form.querySelector('#text-ok');
-      if (box) form.elements['Text consent'].value = box.checked ? box.dataset.yes : 'No';
-      if (subject) { // email title, like "Customer quote request: Jane Smith, Tree removal, 32223"
-        const val = n => (form.elements[n] ? form.elements[n].value : '').replace(/\s+/g, ' ').trim().slice(0, 45);
-        const parts = [val('Name'), val('Service') || val('Position'), val('Address') || val('Zip')].filter(Boolean);
+      if (box) form.elements['Text Consent'].value = box.checked ? box.dataset.yes : 'No';
+      if (subject) { // email title, like "Customer Quote Request: Jane Smith, Tree Removal, 32223"; words typed all in lowercase get capitals
+        const proper = t => /[A-Z]/.test(t) ? t : t.replace(/(^|[\s-])([a-z])/g, (m, a, b) => a + b.toUpperCase());
+        const val = n => proper((form.elements[n] ? form.elements[n].value : '').replace(/\s+/g, ' ').trim().slice(0, 45));
+        const parts = [val('Name'), val('Service') || val('Position'), val('ZIP Code') || val('Address')].filter(Boolean);
         subject.value = title + (parts.length ? ': ' + parts.join(', ') : '');
       }
       const reply = form.elements['replyto'];
@@ -36,7 +37,13 @@
         reply.disabled = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(reply.value);
       }
       const data = new FormData(form);
-      data.append('Date sent', new Date().toLocaleString('en-US', { timeZone: 'America/New_York', dateStyle: 'long', timeStyle: 'short' }) + ' Eastern');
+      data.append('Date Sent', new Date().toLocaleString('en-US', { timeZone: 'America/New_York', dateStyle: 'long', timeStyle: 'short' }) + ' Eastern');
+      if (data.has('Form')) { const kind = data.get('Form'); data.delete('Form'); data.append('Form', kind); } // last line of the email
+      if (data.has('Page')) { // quote emails: the order sales asked for, page name last
+        const order = ['Name', 'Phone', 'Service', 'Address', 'City', 'State', 'ZIP Code', 'Stump Details', 'Estimated Price Range', 'Message', 'Text Consent', 'Date Sent', 'Page'];
+        if (data.has('Stump Details')) data.delete('Service'); // the stump estimator says it in the title
+        order.forEach(k => { if (data.has(k)) { const v = data.get(k); data.delete(k); data.append(k, v); } });
+      }
       const btn = form.querySelector('button[type=submit]');
       if (btn) { btn.disabled = true; btn.textContent = 'Sending...'; }
       fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
