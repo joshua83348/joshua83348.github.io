@@ -177,6 +177,10 @@ textarea{min-height:120px;resize:vertical}
 .form-msg p{margin:0;color:var(--ink)}
 form .small{color:var(--muted)}
 form a{color:var(--brand)}
+/* the white form card sits on a dark band on the home page: keep its text dark */
+.dark form h3{color:var(--deep)}
+.dark form .small{color:var(--muted)}
+.dark form a:not(.btn){color:var(--brand)}
 
 /* inner page header */
 .page-head{padding:56px 0 48px}
