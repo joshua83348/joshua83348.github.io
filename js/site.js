@@ -40,7 +40,8 @@
       data.append('Date Sent', new Date().toLocaleString('en-US', { timeZone: 'America/New_York', dateStyle: 'long', timeStyle: 'short' }) + ' Eastern');
       if (data.has('Form')) { const kind = data.get('Form'); data.delete('Form'); data.append('Form', kind); } // last line of the email
       if (data.has('Page')) { // quote emails: the order sales asked for, page name last
-        const order = ['Name', 'Phone', 'Service', 'Address', 'City', 'State', 'ZIP Code', 'Stump Details', 'Estimated Price Range', 'Message', 'Text Consent', 'Date Sent', 'Page'];
+        try { const from = sessionStorage.getItem('stumpysFrom'); if (from) data.append('Came From', from); } catch (e) {} // set by stumpys.net/mailer, /hanger and /card; gone when the tab closes
+        const order = ['Name', 'Phone', 'Service', 'Address', 'City', 'State', 'ZIP Code', 'Stump Details', 'Estimated Price Range', 'Message', 'Text Consent', 'Date Sent', 'Came From', 'Page'];
         if (data.has('Stump Details')) data.delete('Service'); // the stump estimator says it in the title
         order.forEach(k => { if (data.has(k)) { const v = data.get(k); data.delete(k); data.append(k, v); } });
       }
